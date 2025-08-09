@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAYTI | Premium 3D E-commerce</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0f25;
+            --secondary: #131a3a;
+            --accent: #1d2a5a;
+            --highlight: #ff4d6d;
+            --light: #f0f5ff;
+            --gold: #ffd166;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top right, var(--primary) 0%, #000 100%);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(20, 30, 80, 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.8rem 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 15, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 1.2rem 8%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 2.6rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(45deg, var(--light), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.8rem;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 1.8rem;
+        }
+
+        .header-icons i {
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .header-icons i:hover {
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--highlight);
+            color: white;
+            font-size: 0.7rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            min-height: 100vh;
+            padding: 0 8%;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 100px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.8rem;
+            line-height: 1.05;
+            margin-bottom: 1.8rem;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(45deg, #fff, var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 5.8rem;
+            letter-spacing: -3px;
+            margin-top: -15px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 90%;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.1rem 2.8rem;
+            background: linear-gradient(45deg, var(--accent), var(--highlight));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+            box-shadow: 0 12px 25px rgba(255, 77, 109, 0.35);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--highlight), #ff6b6b);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 30px rgba(255, 77, 109, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--highlight);
+            margin-left: 1.5rem;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--highlight);
+        }
+
+        /* 3D Product Container */
+        .product-3d {
+            flex: 1;
+            height: 80vh;
+            position: relative;
+            z-index: 1;
+            perspective: 1000px;
+        }
+
+        #product-canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 25px;
+            background: rgba(15, 20, 40, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.55);
+        }
+
+        .product-info {
+            position: absolute;
+            bottom: 50px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            padding: 1.8rem;
+            background: rgba(10, 15, 30, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .product-info h2 {
+            font-size: 2.4rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .product-info .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .controls {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            z-index: 10;
+        }
+
+        .control-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(10, 15, 30, 0.65);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--light);
+            font-size: 1.2rem;
+        }
+
+        .control-btn:hover {
+            background: var(--highlight);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        /* Featured Products */
+        .featured {
+            padding: 9rem 8% 6rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title h2 {
+            font-size: 3.2rem;
+            margin-bottom: 1.2rem;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(45deg, var(--light), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -1.5px;
+        }
+
+        .section-title p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.15rem;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 3rem;
+        }
+
+        .product-card {
+            background: rgba(15, 20, 40, 0.25);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            height: 450px;
+            backdrop-filter: blur(12px);
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+            border-color: rgba(255, 209, 102, 0.2);
+        }
+
+        .product-img {
+            height: 60%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img .circle {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            position: absolute;
+            animation: pulse 6s infinite alternate;
+        }
+
+        .product-card:nth-child(1) .product-img .circle {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .product-card:nth-child(2) .product-img .circle {
+            background: rgba(255, 209, 102, 0.08);
+        }
+
+        .product-card:nth-child(3) .product-img .circle {
+            background: rgba(255, 77, 109, 0.08);
+        }
+
+        .product-info-card {
+            padding: 1.8rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-info-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.6rem;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .product-info-card .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+        }
+
+        .product-info-card .btn {
+            padding: 0.8rem 1.8rem;
+            font-size: 1rem;
+            width: 100%;
+            text-align: center;
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: var(--highlight);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 3;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(5, 10, 20, 0.95);
+            padding: 5rem 8% 2.5rem;
+            margin-top: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDBweCIgdmlld0JveD0iMCAwIDEyODAgMTQwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxnIGZpbGw9IiMwMDAwMDAiPjxwYXRoIGQ9Ik0xMjgwIDE0MFYwTDAgMTQweiIgZmlsbC1vcGFjaXR5PSIwLjEiLz48L2c+PC9zdmc+');
+            background-size: 100% 100px;
+            background-repeat: no-repeat;
+            top: -99px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-col h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.8rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .footer-col p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 1.8rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-col ul li a i {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.8rem;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 3.5rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+            
+            .hero h1 span {
+                font-size: 5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                padding-top: 100px;
+            }
+            
+            .hero-content {
+                text-align: center;
+                margin-bottom: 4rem;
+                max-width: 100%;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero h1 span {
+                font-size: 4.2rem;
+            }
+            
+            .hero p {
+                margin: 0 auto 2.5rem;
+            }
+            
+            .product-3d {
+                width: 100%;
+                height: 55vh;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero h1 span {
+                font-size: 3.6rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .product-info {
+                padding: 1.2rem;
+            }
+            
+            .product-info h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .header-icons {
+                gap: 1.2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .hero h1 span {
+                font-size: 2.8rem;
+                margin-top: -10px;
+            }
+            
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+            
+            .product-info h2 {
+                font-size: 1.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">FAYTI</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Collections</a></li>
+                <li><a href="#">Designers</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-heart"></i>
+            <i class="fas fa-shopping-bag">
+                <span class="cart-count">3</span>
+            </i>
+            <i class="fas fa-user"></i>
+        </div>
+    </header>
+
+    <!-- Hero Section with 3D Product -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Elevate Your <span>Experience</span></h1>
+            <p>Discover our exclusive collection of premium products with immersive 3D visualization. Experience luxury shopping like never before.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn">Explore Collection</a>
+                <a href="#" class="btn btn-outline">View in 3D</a>
+            </div>
+        </div>
+        <div class="product-3d">
+            <div id="product-canvas"></div>
+            <div class="controls">
+                <div class="control-btn" id="rotate">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <div class="control-btn" id="zoom-in">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+                <div class="control-btn" id="zoom-out">
+                    <i class="fas fa-search-minus"></i>
+                </div>
+            </div>
+            <div class="product-info">
+                <h2>Aurora Wireless Headphones</h2>
+                <div class="price">$349.99</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured">
+        <div class="section-title">
+            <h2>Featured Collection</h2>
+            <p>Experience luxury with our handpicked selection of premium products</p>
+        </div>
+        <div class="products">
+            <div class="product-card">
+                <div class="product-tag">BESTSELLER</div>
+                <div class="product-img">
+                    <div class="circle"></div>
+                    <i class="fas fa-headphones" style="font-size: 5.5rem; color: var(--gold); z-index: 2; animation: float 4s ease-in-out infinite;"></i>
+                </div>
+                <div class="product-info-card">
+                    <h3>Neo Wireless Pro</h3>
+                    <div class="price">$199.99</div>
+                    <p>Premium sound with active noise cancellation</p>
+                    <a href="#" class="btn">Shop Now</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-tag">NEW</div>
+                <div class="product-img">
+                    <div class="circle"></div>
+                    <i class="fas fa-watch" style="font-size: 5.5rem; color: var(--gold); z-index: 2; animation: float 4s ease-in-out infinite 0.5s;"></i>
+                </div>
+                <div class="product-info-card">
+                    <h3>Chrono Luxe Watch</h3>
+                    <div class="price">$279.99</div>
+                    <p>Health tracking and premium design</p>
+                    <a href="#" class="btn">Shop Now</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-tag">LIMITED</div>
+                <div class="product-img">
+                    <div class="circle"></div>
+                    <i class="fas fa-laptop" style="font-size: 5.5rem; color: var(--gold); z-index: 2; animation: float 4s ease-in-out infinite 1s;"></i>
+                </div>
+                <div class="product-info-card">
+                    <h3>Infinity Pro Laptop</h3>
+                    <div class="price">$1299.99</div>
+                    <p>Ultra-thin design with stunning display</p>
+                    <a href="#" class="btn">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>FAYTI</h3>
+                <p>Experience luxury shopping with our premium products and immersive 3D visualization.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> All Products</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Featured Items</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> New Arrivals</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Limited Edition</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Gift Cards</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Information</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms & Conditions</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping Info</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe for exclusive offers and product updates.</p>
+                <form>
+                    <input type="email" placeholder="Your email address" style="width: 100%; padding: 14px; border-radius: 50px; border: none; background: rgba(255,255,255,0.1); color: white; margin-bottom: 1.2rem; font-size: 1rem;">
+                    <button type="submit" class="btn" style="width: 100%; padding: 14px; font-size: 1rem;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 FAYTI. All rights reserved. Designed with <i class="fas fa-heart" style="color: var(--highlight);"></i> for luxury experiences.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Three.js 3D Product Visualization
+        let scene, camera, renderer, product;
+        let isRotating = true;
+        let zoomLevel = 5;
+        let mouseX = 0, mouseY = 0;
+        let windowHalfX = window.innerWidth / 2;
+        let windowHalfY = window.innerHeight / 2;
+
+        function init() {
+            // Create scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0a0f25);
+            scene.fog = new THREE.Fog(0x0a0f25, 5, 15);
+            
+            // Create camera
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = zoomLevel;
+            
+            // Create renderer
+            const canvas = document.getElementById('product-canvas');
+            renderer = new THREE.WebGLRenderer({ 
+                canvas: canvas,
+                antialias: true,
+                alpha: true
+            });
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            
+            // Add lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+            directionalLight.position.set(5, 5, 5);
+            directionalLight.castShadow = true;
+            directionalLight.shadow.mapSize.width = 1024;
+            directionalLight.shadow.mapSize.height = 1024;
+            scene.add(directionalLight);
+            
+            const pointLight = new THREE.PointLight(0xff4d6d, 2, 20);
+            pointLight.position.set(-3, -3, 3);
+            pointLight.castShadow = true;
+            scene.add(pointLight);
+            
+            // Create product
+            const geometry = new THREE.SphereGeometry(1.5, 64, 64);
+            const material = new THREE.MeshStandardMaterial({ 
+                color: 0x1d2a5a,
+                metalness: 0.92,
+                roughness: 0.08,
+                wireframe: false
+            });
+            product = new THREE.Mesh(geometry, material);
+            product.castShadow = true;
+            product.receiveShadow = true;
+            scene.add(product);
+            
+            // Add inner detail
+            const innerGeometry = new THREE.TorusGeometry(0.8, 0.2, 32, 100);
+            const innerMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0xffd166,
+                metalness: 0.96,
+                roughness: 0.04
+            });
+            const innerRing = new THREE.Mesh(innerGeometry, innerMaterial);
+            innerRing.rotation.x = Math.PI / 2;
+            product.add(innerRing);
+            
+            // Add rings around the sphere
+            for (let i = 0; i < 4; i++) {
+                const ringGeometry = new THREE.RingGeometry(1.2, 1.3, 64);
+                const ringMaterial = new THREE.MeshStandardMaterial({ 
+                    color: 0x0f3460,
+                    side: THREE.DoubleSide,
+                    metalness: 0.92,
+                    roughness: 0.08
+                });
+                const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+                ring.rotation.x = Math.PI / 2;
+                ring.rotation.y = (Math.PI / 4) * i;
+                product.add(ring);
+            }
+            
+            // Add floating particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 600;
+            const posArray = new Float32Array(particlesCount * 3);
+            
+            for(let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 15;
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.02,
+                color: 0xffd166,
+                transparent: true,
+                opacity: 0.7
+            });
+            
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+            
+            // Handle window resize
+            window.addEventListener('resize', onWindowResize);
+            
+            // Mouse move for rotation control
+            document.addEventListener('mousemove', onDocumentMouseMove);
+            
+            // Set up controls
+            document.getElementById('rotate').addEventListener('click', () => {
+                isRotating = !isRotating;
+                document.getElementById('rotate').style.background = isRotating ? 'var(--highlight)' : 'rgba(10, 15, 30, 0.65)';
+            });
+            
+            document.getElementById('zoom-in').addEventListener('click', () => {
+                if (zoomLevel > 2) zoomLevel -= 0.5;
+                camera.position.z = zoomLevel;
+            });
+            
+            document.getElementById('zoom-out').addEventListener('click', () => {
+                if (zoomLevel < 8) zoomLevel += 0.5;
+                camera.position.z = zoomLevel;
+            });
+            
+            // Start animation
+            animate();
+        }
+
+        function onDocumentMouseMove(event) {
+            mouseX = (event.clientX - windowHalfX) / 100;
+            mouseY = (event.clientY - windowHalfY) / 100;
+        }
+
+        function onWindowResize() {
+            const canvas = document.getElementById('product-canvas');
+            camera.aspect = canvas.clientWidth / canvas.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+            
+            windowHalfX = window.innerWidth / 2;
+            windowHalfY = window.innerHeight / 2;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            if (isRotating) {
+                product.rotation.x += 0.005;
+                product.rotation.y += 0.01;
+            } else {
+                product.rotation.y = mouseX;
+                product.rotation.x = -mouseY;
+            }
+            
+            renderer.render(scene, camera);
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Initialize when page loads
+        window.onload = init;
+    </script>
+</body>
+</html>
